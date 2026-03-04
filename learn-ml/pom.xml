@@ -20,7 +20,8 @@
     </properties>
 
     <modules>
-        <!-- 后续添加子模块 -->
+        <module>design-patterns</module>
+        <module>springboot-crud</module>
     </modules>
 
     <dependencyManagement>
