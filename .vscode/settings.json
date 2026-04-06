@@ -1,6 +1,6 @@
 {
     // Java 构建配置更新方式: interactive（交互式）/ automatic（自动）/ disabled（禁用）
-    "java.configuration.updateBuildConfiguration": "interactive",
+    "java.configuration.updateBuildConfiguration": "automatic",
     // 空指针分析模式: automatic（自动）/ manual（手动）
     "java.compile.nullAnalysis.mode": "automatic",
 
@@ -13,5 +13,23 @@
     // Maven 本地仓库路径
     "maven.repository.local": "F:\\idea2025\\mavenRepository",
     // Java 扩展的 Maven settings 配置（与 maven.userSettings 作用相同）
-    "java.configuration.maven.userSettings": "F:\\idea2025\\maven\\apache-maven-3.9.12\\conf\\settings.xml"
+    "java.configuration.maven.userSettings": "F:\\idea2025\\maven\\apache-maven-3.9.12\\conf\\settings.xml",
+    "maven.view": "hierarchical",
+
+    // 终端编码配置 - 支持彩色输出
+    "terminal.integrated.env.windows": {
+        "JAVA_TOOL_OPTIONS": "-Dfile.encoding=UTF-8"
+    },
+    "terminal.integrated.profiles.windows": {
+        "powershell": {
+            "path": "powershell.exe",
+            "args": ["-NoExit", "-Command", "chcp 65001"]
+        }
+    },
+    "terminal.integrated.defaultProfile.windows": "powershell",
+    "files.encoding": "utf8",
+    "java.project.sourcePaths": [
+        "learn-ml/springboot-ai/src/main/java",
+        "learn-ml/service-product/src/main/java"
+    ]
 }
