@@ -1,1 +1,4 @@
+com\learn\ml\controller\ProductController.class
 com\learn\ml\Application.class
+com\learn\ml\service\ProductService.class
+com\learn\ml\service\impl\ProductServiceImpl.class
