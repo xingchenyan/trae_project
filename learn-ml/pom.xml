@@ -20,6 +20,7 @@
         <spring-ai.version>1.0.0-M6</spring-ai.version>
         <spring-cloud.version>2023.0.3</spring-cloud.version>
         <spring-cloud-alibaba.version>2023.0.3.4</spring-cloud-alibaba.version>
+        <spring-cloud-openfeign.version>4.0.4</spring-cloud-openfeign.version>
     </properties>
 
     <modules>
@@ -42,11 +43,18 @@
             <name>Aliyun Spring Cloud Alibaba</name>
             <url>https://maven.aliyun.com/repository/spring-cloud-alibaba</url>
         </repository>
+        <repository>
+            <id>spring-milestones-release</id>
+            <name>Spring Milestones Release</name>
+            <url>https://repo.spring.io/milestone</url>
+        </repository>
     </repositories>
 
     <dependencyManagement>
         <dependencies>
 
+          
+            <!-- Spring Cloud OpenFeign -->
             <dependency>
                 <groupId>org.springframework.cloud</groupId>
                 <artifactId>spring-cloud-starter-nacos-config</artifactId>
@@ -98,7 +106,15 @@
             <dependency>
                 <groupId>org.springframework.cloud</groupId>
                 <artifactId>spring-cloud-starter-openfeign</artifactId>
+                <version>${spring-cloud-openfeign.version}</version>
             </dependency>
+
+            <!-- Spring Cloud Alibaba Sentinel -->
+        <dependency>
+            <groupId>com.alibaba.cloud</groupId>
+            <artifactId>spring-cloud-starter-alibaba-sentinel</artifactId>
+            <version>${spring-cloud-alibaba.version}</version>
+        </dependency>
         </dependencies>
     </dependencyManagement>
 

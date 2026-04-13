@@ -10,7 +10,7 @@ public class ProductEntity  implements Serializable  {
     /**
      * 订单ID (主键)
      */
-    private String id;
+    private Long id;
 
     /**
      * 订单总额

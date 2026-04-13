@@ -50,7 +50,7 @@ public class ProductController {
         return productService.getAll();
     }
 
-    @PostMapping
+    @PostMapping("/save")
     public ProductEntity save(@RequestBody ProductEntity product) {
         return productService.save(product);
     }

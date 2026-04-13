@@ -3,7 +3,6 @@ package com.learn.ml.controller;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -11,6 +10,9 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.cloud.context.config.annotation.RefreshScope;
 
 import com.learn.ml.service.OrderService;
+import com.learn.ml.client.ProductClient;
+import com.learn.ml.common.product.ProductEntity;
+import org.springframework.web.bind.annotation.PostMapping;
 
 @RefreshScope
 @RestController
@@ -28,6 +30,9 @@ public class OrderController {
     @Value("${spring.datasource.url:default-value}")
     private String port;
 
+    @Autowired
+    private ProductClient productClient;
+
     public OrderController() {
         log.info("========== OrderController 初始化 ==========");
         log.info("service-order.key = {}", key);
@@ -41,9 +46,21 @@ public class OrderController {
         return "service-order.key = " + key + ", spring.datasource.url = " + port;
     }
 
-    @GetMapping("/order/{id}")
-    public String getOrder(@PathVariable("id") String id) {
-        return orderService.getOrder(id);
+    @GetMapping("/getProduct/config")
+    public String getOrder() {
+        return productClient.getConfString();
     }
+
+    @GetMapping("/save")
+    public ProductEntity save( ) {
+        ProductEntity product = new ProductEntity();
+        product.setTotalAmount("100.00");
+        product.setUserId("123456");
+        product.setNickName("张三");
+        product.setAddress("北京市海淀区");
+        product.setProductList("商品1,商品2,商品3");
+        return productClient.save(product);
+    }
+
     
 }
